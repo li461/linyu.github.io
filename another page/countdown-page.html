@@ -1,7 +1,8 @@
 <!doctype html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>新年快乐</title><!-- 这是网页标题 -->
 <style>
 body{
@@ -129,11 +130,20 @@ window.addEventListener("touchmove", onMove);
 window.addEventListener("resize", onResize);
 requestAnimationFrame(render);
 
-window.onload=function starttime(){
-        time(h1,'2023/1/22');     // 2023年春节时间
-        ptimer = setTimeout(starttime,1000); // 添加计时器
-}
-
+var springFestivals = ['2026/02/17', '2027/02/06', '2028/01/26', '2029/02/13', '2030/02/03',
+  '2031/01/23', '2032/02/11', '2033/01/31', '2034/02/19', '2035/02/08', '2036/01/28'];
+    function nextSpringFestival() {
+        var now = Date.now();
+        for (var i = 0; i < springFestivals.length; i++) {
+            if (new Date(springFestivals[i] + ' 00:00:00').getTime() > now) return springFestivals[i] + ' 00:00:00';
+        }
+        return springFestivals[springFestivals.length - 1] + ' 00:00:00';
+    }
+    window.onload = function starttime() {
+        time(h1, nextSpringFestival());
+        setTimeout(starttime, 1000);
+    };
+    
     function time(obj,futimg){
         var nowtime = new Date().getTime(); // 现在时间转换为时间戳
         var futruetime =  new Date(futimg).getTime(); // 未来时间转换为时间戳
@@ -147,18 +157,19 @@ window.onload=function starttime(){
         return true;
     }
 </script>
-  <audio id="bgmusic" src="https://www.linyu-dwz.tk/财神到.mp3" autoplay="autoplay" loop="loop" style="display: block; width: 3%; height:3%;"></audio>
-    <script type="javascript">
+  <a href="../index.html" style="position:fixed;left:16px;top:16px;color:#c70012;text-decoration:none;font-size:15px;">← 返回首页</a>
+<audio id="bgmusic" src="财神到.mp3" loop preload="auto" style="display: block; width: 3%; height:3%;"></audio>
+    <script>
         document.addEventListener('DOMContentLoaded', function () {
-            function audioAutoPlay() {
-                var audio = document.getElementById('bgmusic');
-                audio.play();
-                document.addEventListener("WeixinJSBridgeReady", function () {
-                    audio.play();
-                    }, false);
-                 }
-                 audioAutoPlay();
-                 });
-</script>
+            var audio = document.getElementById('bgmusic');
+            function tryPlay() {
+                var p = audio.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+            tryPlay();
+            document.addEventListener('WeixinJSBridgeReady', tryPlay, false);
+            document.body.addEventListener('click', tryPlay, { once: true });
+        });
+    </script>
 </body>
 </html>
